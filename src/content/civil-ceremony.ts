@@ -1,0 +1,76 @@
+export type CeremonySection = {
+  id: string
+  navLabel: string
+  title: string
+  description: string
+  bullets: string[]
+}
+
+export const civilCeremonyPage = {
+  hero: {
+    eyebrow: 'Civil Ceremony',
+    title: 'Pati & Luka',
+    date: 'Thursday, 13 August 2026',
+    place: 'Sibenik, Croatia',
+    welcome:
+      'We are building this first guide as one calm place for the shape of the day, the important addresses, and who to call if plans get fuzzy.',
+    jumpLabel: 'Jump to guest flow',
+  },
+  sections: [
+    {
+      id: 'schedule',
+      navLabel: 'Schedule',
+      title: 'Guest Flow',
+      description:
+        'A broad view of the day comes first: arrival, the civil ceremony, a short transition, and a relaxed celebration afterward.',
+      bullets: [
+        'Arrival and settling in before the ceremony begins.',
+        'Civil ceremony first, then an easy transition into the rest of the gathering.',
+      ],
+    },
+    {
+      id: 'location',
+      navLabel: 'Location',
+      title: 'Places & Map',
+      description:
+        'The ceremony place and the party place will live here together, with one shared view of the day across both destinations.',
+      bullets: [
+        'Ceremony place comes first to match the flow of the day.',
+        'Shared map support will expand in later slices.',
+      ],
+    },
+    {
+      id: 'travel',
+      navLabel: 'Travel',
+      title: 'Travel & Parking',
+      description:
+        'This first draft already reserves space for practical local arrival guidance, parking notes, and simple movement between venues.',
+      bullets: [
+        'Keep local instructions concise and guest-friendly.',
+        'Leave deeper international travel guidance for a later slice.',
+      ],
+    },
+    {
+      id: 'faq',
+      navLabel: 'FAQ',
+      title: 'FAQ',
+      description:
+        'Questions and answers will stay in one warm, compact section so guests can scan for logistics and social expectations quickly.',
+      bullets: [
+        'Short answers first, longer explanations only when they help.',
+        'This slice proves the section landmark and content contract exist.',
+      ],
+    },
+    {
+      id: 'contact',
+      navLabel: 'Contact',
+      title: 'Contact',
+      description:
+        'Both of us will appear here as equal primary contacts with direct actions once the dedicated contact slice lands.',
+      bullets: [
+        'Phone, message, and WhatsApp actions are planned next.',
+        'The section closes the page with a warm host-guide tone.',
+      ],
+    },
+  ] satisfies CeremonySection[],
+} as const
