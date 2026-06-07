@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { HomePage } from '../components/home-page'
 
-let lastIntersectionCallback: IntersectionObserverCallback | undefined
+const intersectionObservers: MockIntersectionObserver[] = []
 
 function setViewportWidth(width: number) {
   Object.defineProperty(window, 'innerWidth', {
@@ -20,23 +20,56 @@ class MockIntersectionObserver implements IntersectionObserver {
   readonly rootMargin = ''
   readonly scrollMargin = ''
   readonly thresholds = [0]
+  readonly observedTargets = new Set<Element>()
+  readonly callback: IntersectionObserverCallback
 
   constructor(callback: IntersectionObserverCallback) {
-    lastIntersectionCallback = callback
+    this.callback = callback
+    intersectionObservers.push(this)
   }
 
   disconnect() {}
-  observe() {}
+  observe(target: Element) {
+    this.observedTargets.add(target)
+  }
   takeRecords(): IntersectionObserverEntry[] {
     return []
   }
-  unobserve() {}
+  unobserve(target: Element) {
+    this.observedTargets.delete(target)
+  }
 }
 
 globalThis.IntersectionObserver = MockIntersectionObserver
 
+function triggerIntersection(target: Element, isIntersecting: boolean, intersectionRatio = 1) {
+  const observer = intersectionObservers.find((instance) => instance.observedTargets.has(target))
+
+  if (!observer) {
+    throw new Error(`No IntersectionObserver registered for target ${(target as HTMLElement).id}`)
+  }
+
+  act(() => {
+    observer.callback(
+      [
+        {
+          boundingClientRect: {} as DOMRectReadOnly,
+          intersectionRatio,
+          intersectionRect: {} as DOMRectReadOnly,
+          isIntersecting,
+          rootBounds: null,
+          target,
+          time: 0,
+        } as IntersectionObserverEntry,
+      ],
+      observer,
+    )
+  })
+}
+
 afterEach(() => {
   cleanup()
+  intersectionObservers.length = 0
   setViewportWidth(1280)
 })
 
@@ -60,22 +93,7 @@ describe('home route', () => {
     expect(screen.getByRole('navigation', { name: 'Section navigation' })).toBeTruthy()
     expect(screen.queryByLabelText('P&L home')).toBeNull()
 
-    act(() => {
-      lastIntersectionCallback?.(
-        [
-          {
-            boundingClientRect: {} as DOMRectReadOnly,
-            intersectionRatio: 0,
-            intersectionRect: {} as DOMRectReadOnly,
-            isIntersecting: false,
-            rootBounds: null,
-            target: screen.getByRole('heading', { name: 'Pati & Luka', level: 1 }),
-            time: 0,
-          } as IntersectionObserverEntry,
-        ],
-        {} as IntersectionObserver,
-      )
-    })
+    triggerIntersection(screen.getByRole('region', { name: 'Pati & Luka' }), false, 0)
 
     expect(screen.getByLabelText('P&L home')).toBeTruthy()
 
@@ -93,6 +111,38 @@ describe('home route', () => {
     expect(
       screen.getByRole('heading', { name: 'Contact', level: 2 }),
     ).toBeTruthy()
+  })
+
+  it('tracks the active section in sticky navigation across the full shared logistics experience', () => {
+    render(<HomePage />)
+
+    const navigation = screen.getByRole('navigation', { name: 'Section navigation' })
+    const navLinks = within(navigation).getAllByRole('link').slice(0, 5)
+
+    expect(navLinks.map((link) => link.textContent)).toEqual([
+      'Schedule',
+      'Location',
+      'Travel',
+      'FAQ',
+      'Contact',
+    ])
+    expect(within(navigation).getByRole('link', { name: 'Schedule' }).getAttribute('aria-current')).toBe(
+      'true',
+    )
+
+    triggerIntersection(screen.getByRole('region', { name: 'Pati & Luka' }), false, 0)
+    triggerIntersection(screen.getByRole('region', { name: 'FAQ' }), true, 0.8)
+
+    expect(within(navigation).getByRole('link', { name: 'FAQ' }).getAttribute('aria-current')).toBe(
+      'true',
+    )
+    expect(screen.getByLabelText('P&L home')).toBeTruthy()
+
+    triggerIntersection(screen.getByRole('region', { name: 'Contact' }), true, 0.9)
+
+    expect(
+      within(navigation).getByRole('link', { name: 'Contact' }).getAttribute('aria-current'),
+    ).toBe('true')
   })
 
   it('keeps schedule details collapsed by default and expands moments inline', () => {
@@ -178,6 +228,36 @@ describe('home route', () => {
     fireEvent.click(within(location).getByRole('button', { name: /View Party Place on map/i }))
 
     expect(within(location).getByText(/Focused on Party Place/i)).toBeTruthy()
+  })
+
+  it('supports the complete mobile-first guest flow from schedule through contact actions', () => {
+    setViewportWidth(390)
+
+    render(<HomePage />)
+
+    const schedule = screen.getByRole('region', { name: 'Guest Flow' })
+    const location = screen.getByRole('region', { name: 'Places & Map' })
+    const faq = screen.getByRole('region', { name: 'FAQ' })
+    const contact = screen.getByRole('region', { name: 'Contact' })
+
+    fireEvent.click(within(schedule).getByRole('button', { name: /Civil ceremony/i }))
+    expect(
+      within(schedule).getByText(/Expect a focused ceremony first/i),
+    ).toBeTruthy()
+
+    expect(within(location).queryByRole('region', { name: 'Shared map' })).toBeNull()
+    fireEvent.click(within(location).getByRole('button', { name: /View Party Place on map/i }))
+    expect(within(location).getByText(/Focused on Party Place/i)).toBeTruthy()
+
+    fireEvent.click(within(faq).getByRole('button', { name: /Should we take photos during the vows/i }))
+    expect(within(faq).getByText(/We would love phones tucked away/i)).toBeTruthy()
+
+    expect(within(contact).getByRole('link', { name: 'Call Pati' }).getAttribute('href')).toBe(
+      'tel:+385912345678',
+    )
+    expect(within(contact).getByRole('link', { name: 'WhatsApp Luka' }).getAttribute('href')).toBe(
+      'https://wa.me/385987654321',
+    )
   })
 
   it('keeps FAQ answers collapsed by default and expands them inline', () => {

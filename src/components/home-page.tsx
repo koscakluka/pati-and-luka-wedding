@@ -4,6 +4,14 @@ import { civilCeremonyPage } from '../content/civil-ceremony'
 
 const MOBILE_BREAKPOINT = 768
 
+function getSectionLayoutClass(sectionId: string) {
+  if (sectionId === 'travel' || sectionId === 'faq') {
+    return 'lg:col-span-1'
+  }
+
+  return 'lg:col-span-2'
+}
+
 function getIsMobileViewport() {
   if (typeof window === 'undefined') {
     return false
@@ -15,7 +23,9 @@ function getIsMobileViewport() {
 export function HomePage() {
   const { hero, sections } = civilCeremonyPage
   const heroRef = useRef<HTMLElement | null>(null)
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
   const [isPastHero, setIsPastHero] = useState(false)
+  const [activeSectionId, setActiveSectionId] = useState(sections[0]?.id ?? null)
   const [openScheduleMomentId, setOpenScheduleMomentId] = useState<string | null>(null)
   const [openFaqItemId, setOpenFaqItemId] = useState<string | null>(null)
   const [isMobileMapViewport, setIsMobileMapViewport] = useState(getIsMobileViewport)
@@ -46,6 +56,42 @@ export function HomePage() {
       observer.disconnect()
     }
   }, [])
+
+  useEffect(() => {
+    const nodes = sections
+      .map((section) => sectionRefs.current[section.id])
+      .filter((node): node is HTMLElement => Boolean(node))
+
+    if (!nodes.length || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntries = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+        if (!visibleEntries.length) {
+          return
+        }
+
+        setActiveSectionId(visibleEntries[0]?.target.id ?? sections[0]?.id ?? null)
+      },
+      {
+        threshold: [0.2, 0.35, 0.5, 0.75],
+        rootMargin: '-15% 0px -45% 0px',
+      },
+    )
+
+    nodes.forEach((node) => {
+      observer.observe(node)
+    })
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [sections])
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -148,7 +194,12 @@ export function HomePage() {
           {sections.map((section) => (
             <li key={section.id}>
               <a
-                className="inline-flex rounded-full px-3 py-2 text-sm font-medium text-[#5f4c48] no-underline transition hover:bg-[rgba(123,63,69,0.08)] hover:text-[#38211f]"
+                aria-current={activeSectionId === section.id ? 'true' : undefined}
+                className={`inline-flex rounded-full px-3 py-2 text-sm font-medium no-underline transition ${
+                  activeSectionId === section.id
+                    ? 'bg-[#7b3f45] text-[#fff7f2] shadow-[0_10px_20px_rgba(123,63,69,0.18)]'
+                    : 'text-[#5f4c48] hover:bg-[rgba(123,63,69,0.08)] hover:text-[#38211f]'
+                }`}
                 href={`#${section.id}`}
               >
                 {section.navLabel}
@@ -163,11 +214,15 @@ export function HomePage() {
         {sections.map((section) => (
           <section
             aria-labelledby={`${section.id}-title`}
-            className="rounded-[1.75rem] border border-stone-300/70 bg-[rgba(255,252,248,0.86)] p-6 shadow-[0_14px_40px_rgba(78,39,32,0.06)]"
+            className={`rounded-[1.75rem] border border-stone-300/70 bg-[rgba(255,252,248,0.86)] p-6 shadow-[0_14px_40px_rgba(78,39,32,0.06)] ${getSectionLayoutClass(section.id)}`}
             id={section.id}
             key={section.id}
+            ref={(node) => {
+              sectionRefs.current[section.id] = node
+            }}
           >
             <div className="space-y-4">
+              <div className="h-px w-16 bg-[linear-gradient(90deg,rgba(123,63,69,0.75),rgba(123,63,69,0))]" />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8f6a67]">
                   Shared logistics experience
