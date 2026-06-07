@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { act, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import { HomePage } from '../components/home-page'
 
@@ -26,6 +26,10 @@ class MockIntersectionObserver implements IntersectionObserver {
 }
 
 globalThis.IntersectionObserver = MockIntersectionObserver
+
+afterEach(() => {
+  cleanup()
+})
 
 describe('home route', () => {
   it('renders hero details, sticky nav targets, and compact brand mark after the hero', () => {
@@ -69,6 +73,7 @@ describe('home route', () => {
     expect(
       screen.getByRole('heading', { name: 'Guest Flow', level: 2 }),
     ).toBeTruthy()
+    expect(screen.getAllByRole('heading', { level: 2 })[0]?.textContent).toBe('Guest Flow')
     expect(
       screen.getByRole('heading', { name: 'Places & Map', level: 2 }),
     ).toBeTruthy()
@@ -79,5 +84,42 @@ describe('home route', () => {
     expect(
       screen.getByRole('heading', { name: 'Contact', level: 2 }),
     ).toBeTruthy()
+  })
+
+  it('keeps schedule details collapsed by default and expands moments inline', () => {
+    render(<HomePage />)
+
+    const schedule = screen.getByRole('region', { name: 'Guest Flow' })
+
+    expect(within(schedule).getByText(/broad view of the day comes first/i)).toBeTruthy()
+
+    const arrivalButton = within(schedule).getByRole('button', {
+      name: /Arriving in Sibenik/i,
+    })
+    const ceremonyButton = within(schedule).getByRole('button', {
+      name: /Civil ceremony/i,
+    })
+    const celebrationButton = within(schedule).getByRole('button', {
+      name: /Toast and lingering celebrations/i,
+    })
+
+    expect(arrivalButton.getAttribute('aria-expanded')).toBe('false')
+    expect(ceremonyButton.getAttribute('aria-expanded')).toBe('false')
+    expect(celebrationButton.getAttribute('aria-expanded')).toBe('false')
+    expect(
+      within(schedule).queryByText(/Use this window to arrive/i),
+    ).toBeNull()
+
+    fireEvent.click(arrivalButton)
+
+    expect(arrivalButton.getAttribute('aria-expanded')).toBe('true')
+    expect(within(schedule).getByText(/Use this window to arrive/i)).toBeTruthy()
+
+    fireEvent.click(arrivalButton)
+
+    expect(arrivalButton.getAttribute('aria-expanded')).toBe('false')
+    expect(
+      within(schedule).queryByText(/Use this window to arrive/i),
+    ).toBeNull()
   })
 })

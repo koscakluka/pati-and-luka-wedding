@@ -4,6 +4,14 @@ export type CeremonySection = {
   title: string
   description: string
   bullets: string[]
+  moments?: readonly ScheduleMoment[]
+}
+
+export type ScheduleMoment = {
+  id: string
+  title: string
+  summary: string
+  details: string
 }
 
 export const civilCeremonyPage = {
@@ -27,6 +35,29 @@ export const civilCeremonyPage = {
       bullets: [
         'Arrival and settling in before the ceremony begins.',
         'Civil ceremony first, then an easy transition into the rest of the gathering.',
+      ],
+      moments: [
+        {
+          id: 'arrival',
+          title: 'Arriving in Sibenik',
+          summary: 'A calm arrival window before everyone gathers for the vows.',
+          details:
+            'Use this window to arrive, settle in, and find your bearings before the civil ceremony starts.',
+        },
+        {
+          id: 'ceremony',
+          title: 'Civil ceremony',
+          summary: 'The formal moment of the day stays at the center of the guest flow.',
+          details:
+            'Expect a focused ceremony first, with enough context around it that guests can move through the day without guesswork.',
+        },
+        {
+          id: 'celebration',
+          title: 'Toast and lingering celebrations',
+          summary: 'The day opens back up into an easy celebration after the vows.',
+          details:
+            'After the ceremony, guests can ease into the next venue, share a toast, and stay for a relaxed stretch together.',
+        },
       ],
     },
     {

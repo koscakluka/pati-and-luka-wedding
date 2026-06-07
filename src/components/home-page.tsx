@@ -6,6 +6,7 @@ export function HomePage() {
   const { hero, sections } = civilCeremonyPage
   const heroRef = useRef<HTMLElement | null>(null)
   const [isPastHero, setIsPastHero] = useState(false)
+  const [openScheduleMomentId, setOpenScheduleMomentId] = useState<string | null>(null)
 
   useEffect(() => {
     const node = heroRef.current
@@ -135,11 +136,58 @@ export function HomePage() {
                 </h2>
               </div>
               <p className="text-base leading-7 text-[#5f4c48]">{section.description}</p>
-              <ul className="space-y-2 pl-5 text-sm leading-6 text-[#6e5853] marker:text-[#b87076]">
-                {section.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
+              {section.id === 'schedule' && section.moments ? (
+                <div className="space-y-3">
+                  {section.moments.map((moment) => {
+                    const isOpen = openScheduleMomentId === moment.id
+
+                    return (
+                      <article
+                        className="rounded-[1.5rem] border border-[#dbc8c0] bg-[rgba(255,255,255,0.72)] px-4 py-4"
+                        key={moment.id}
+                      >
+                        <button
+                          aria-controls={`${moment.id}-details`}
+                          aria-expanded={isOpen}
+                          className="flex w-full items-start justify-between gap-4 rounded-[1rem] text-left"
+                          onClick={() => {
+                            setOpenScheduleMomentId((current) =>
+                              current === moment.id ? null : moment.id,
+                            )
+                          }}
+                          type="button"
+                        >
+                          <span className="space-y-1">
+                            <span className="block text-base font-semibold text-[#38211f]">
+                              {moment.title}
+                            </span>
+                            <span className="block text-sm leading-6 text-[#6e5853]">
+                              {moment.summary}
+                            </span>
+                          </span>
+                          <span className="shrink-0 text-sm font-semibold uppercase tracking-[0.2em] text-[#7b3f45]">
+                            {isOpen ? 'Close' : 'Open'}
+                          </span>
+                        </button>
+                        {isOpen ? (
+                          <p
+                            className="mt-3 border-t border-[#eadbd3] pt-3 text-sm leading-6 text-[#5f4c48]"
+                            id={`${moment.id}-details`}
+                          >
+                            {moment.details}
+                          </p>
+                        ) : null}
+                      </article>
+                    )
+                  })}
+                </div>
+              ) : (
+                <ul className="space-y-2 pl-5 text-sm leading-6 text-[#6e5853] marker:text-[#b87076]">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           </section>
         ))}
