@@ -179,4 +179,59 @@ describe('home route', () => {
 
     expect(within(location).getByText(/Focused on Party Place/i)).toBeTruthy()
   })
+
+  it('keeps FAQ answers collapsed by default and expands them inline', () => {
+    render(<HomePage />)
+
+    const faq = screen.getByRole('region', { name: 'FAQ' })
+    const attireButton = within(faq).getByRole('button', {
+      name: /What should we wear/i,
+    })
+
+    expect(attireButton.getAttribute('aria-expanded')).toBe('false')
+    expect(within(faq).queryByText(/Dress for a summer civil ceremony/i)).toBeNull()
+
+    fireEvent.click(attireButton)
+
+    expect(attireButton.getAttribute('aria-expanded')).toBe('true')
+    expect(within(faq).getByText(/Dress for a summer civil ceremony/i)).toBeTruthy()
+
+    fireEvent.click(attireButton)
+
+    expect(attireButton.getAttribute('aria-expanded')).toBe('false')
+    expect(within(faq).queryByText(/Dress for a summer civil ceremony/i)).toBeNull()
+  })
+
+  it('shows two equal contact cards with visible phone, call, message, and WhatsApp actions', () => {
+    render(<HomePage />)
+
+    const contact = screen.getByRole('region', { name: 'Contact' })
+
+    expect(within(contact).getByRole('heading', { name: 'Pati', level: 3 })).toBeTruthy()
+    expect(within(contact).getByRole('heading', { name: 'Luka', level: 3 })).toBeTruthy()
+    expect(within(contact).getByText('+385 91 234 5678')).toBeTruthy()
+    expect(within(contact).getByText('+385 98 765 4321')).toBeTruthy()
+    expect(within(contact).getByLabelText('Portrait of Pati')).toBeTruthy()
+    expect(within(contact).getByLabelText('Portrait of Luka')).toBeTruthy()
+
+    expect(within(contact).getByRole('link', { name: 'Call Pati' }).getAttribute('href')).toBe(
+      'tel:+385912345678',
+    )
+    expect(
+      within(contact).getByRole('link', { name: 'Message Pati' }).getAttribute('href'),
+    ).toBe('sms:+385912345678')
+    expect(
+      within(contact).getByRole('link', { name: 'WhatsApp Pati' }).getAttribute('href'),
+    ).toBe('https://wa.me/385912345678')
+
+    expect(within(contact).getByRole('link', { name: 'Call Luka' }).getAttribute('href')).toBe(
+      'tel:+385987654321',
+    )
+    expect(
+      within(contact).getByRole('link', { name: 'Message Luka' }).getAttribute('href'),
+    ).toBe('sms:+385987654321')
+    expect(
+      within(contact).getByRole('link', { name: 'WhatsApp Luka' }).getAttribute('href'),
+    ).toBe('https://wa.me/385987654321')
+  })
 })

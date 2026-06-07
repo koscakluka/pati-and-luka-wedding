@@ -17,6 +17,7 @@ export function HomePage() {
   const heroRef = useRef<HTMLElement | null>(null)
   const [isPastHero, setIsPastHero] = useState(false)
   const [openScheduleMomentId, setOpenScheduleMomentId] = useState<string | null>(null)
+  const [openFaqItemId, setOpenFaqItemId] = useState<string | null>(null)
   const [isMobileMapViewport, setIsMobileMapViewport] = useState(getIsMobileViewport)
   const locationSection = sections.find((section) => section.id === 'location')
   const initialFocusedPlaceId = locationSection?.places?.[0]?.id ?? null
@@ -310,6 +311,94 @@ export function HomePage() {
                       </div>
                     )}
                   </div>
+                </div>
+              ) : section.id === 'faq' && section.faqItems ? (
+                <div className="space-y-3">
+                  {section.faqItems.map((item) => {
+                    const isOpen = openFaqItemId === item.id
+
+                    return (
+                      <article
+                        className="rounded-[1.5rem] border border-[#dbc8c0] bg-[rgba(255,255,255,0.72)] px-4 py-4"
+                        key={item.id}
+                      >
+                        <button
+                          aria-controls={`${item.id}-answer`}
+                          aria-expanded={isOpen}
+                          className="flex w-full items-start justify-between gap-4 rounded-[1rem] text-left"
+                          onClick={() => {
+                            setOpenFaqItemId((current) => (current === item.id ? null : item.id))
+                          }}
+                          type="button"
+                        >
+                          <span className="block text-base font-semibold text-[#38211f]">
+                            {item.question}
+                          </span>
+                          <span className="shrink-0 text-sm font-semibold uppercase tracking-[0.2em] text-[#7b3f45]">
+                            {isOpen ? 'Close' : 'Open'}
+                          </span>
+                        </button>
+                        {isOpen ? (
+                          <p
+                            className="mt-3 border-t border-[#eadbd3] pt-3 text-sm leading-6 text-[#5f4c48]"
+                            id={`${item.id}-answer`}
+                          >
+                            {item.answer}
+                          </p>
+                        ) : null}
+                      </article>
+                    )
+                  })}
+                </div>
+              ) : section.id === 'contact' && section.contacts ? (
+                <div className="grid gap-4 md:grid-cols-2">
+                  {section.contacts.map((contact) => (
+                    <article
+                      className="rounded-[1.5rem] border border-[#dbc8c0] bg-[rgba(255,255,255,0.74)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+                      key={contact.id}
+                    >
+                      <div className="flex items-start gap-4">
+                        <div
+                          aria-label={contact.portraitLabel}
+                          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#d6beb5] bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.92),rgba(226,195,186,0.95)_55%,rgba(123,63,69,0.88))] font-[Fraunces] text-lg text-[#fff7f2] shadow-[0_10px_24px_rgba(78,39,32,0.12)]"
+                          role="img"
+                        >
+                          {contact.name.slice(0, 1)}
+                        </div>
+                        <div className="space-y-2">
+                          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8f6a67]">
+                            Contact Person
+                          </p>
+                          <h3 className="font-[Fraunces] text-2xl text-[#38211f]">{contact.name}</h3>
+                          <p className="text-sm font-medium text-[#6e5853]">{contact.role}</p>
+                        </div>
+                      </div>
+
+                      <p className="mt-4 text-base font-semibold text-[#38211f]">{contact.phoneDisplay}</p>
+                      <p className="mt-2 text-sm leading-6 text-[#5f4c48]">{contact.note}</p>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        <a
+                          className="inline-flex rounded-full border border-[#b87076] bg-[#7b3f45] px-4 py-2 text-sm font-semibold text-[#fff7f2] no-underline transition hover:bg-[#67343a]"
+                          href={`tel:${contact.phoneHref}`}
+                        >
+                          {`Call ${contact.name}`}
+                        </a>
+                        <a
+                          className="inline-flex rounded-full border border-[#d6beb5] bg-[rgba(255,249,245,0.9)] px-4 py-2 text-sm font-semibold text-[#7b3f45] no-underline transition hover:bg-[rgba(123,63,69,0.08)]"
+                          href={`sms:${contact.phoneHref}`}
+                        >
+                          {`Message ${contact.name}`}
+                        </a>
+                        <a
+                          className="inline-flex rounded-full border border-[#d6beb5] bg-[rgba(255,249,245,0.9)] px-4 py-2 text-sm font-semibold text-[#7b3f45] no-underline transition hover:bg-[rgba(123,63,69,0.08)]"
+                          href={`https://wa.me/${contact.phoneHref.replace(/\+/g, '')}`}
+                        >
+                          {`WhatsApp ${contact.name}`}
+                        </a>
+                      </div>
+                    </article>
+                  ))}
                 </div>
               ) : section.id === 'travel' && section.guidance ? (
                 <div className="space-y-4">

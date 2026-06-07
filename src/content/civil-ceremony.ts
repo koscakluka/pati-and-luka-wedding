@@ -6,6 +6,8 @@ export type CeremonySection = {
   bullets: string[]
   moments?: readonly ScheduleMoment[]
   places?: readonly VenuePlace[]
+  faqItems?: readonly FaqItem[]
+  contacts?: readonly ContactPerson[]
   guidance?: readonly string[]
   note?: string
   map?: SharedMap
@@ -35,6 +37,22 @@ export type VenuePlace = {
 export type SharedMap = {
   embedUrl: string
   caption: string
+}
+
+export type FaqItem = {
+  id: string
+  question: string
+  answer: string
+}
+
+export type ContactPerson = {
+  id: string
+  name: string
+  role: string
+  phoneDisplay: string
+  phoneHref: string
+  portraitLabel: string
+  note: string
 }
 
 export const civilCeremonyPage = {
@@ -148,9 +166,26 @@ export const civilCeremonyPage = {
       title: 'FAQ',
       description:
         'Questions and answers will stay in one warm, compact section so guests can scan for logistics and social expectations quickly.',
-      bullets: [
-        'Short answers first, longer explanations only when they help.',
-        'This slice proves the section landmark and content contract exist.',
+      bullets: [],
+      faqItems: [
+        {
+          id: 'attire',
+          question: 'What should we wear?',
+          answer:
+            'Dress for a summer civil ceremony: light, polished, and comfortable enough for a little walking between moments.',
+        },
+        {
+          id: 'children',
+          question: 'Can we bring children?',
+          answer:
+            'Yes, absolutely. We want the day to feel easy for families, so please do what helps everyone enjoy it.',
+        },
+        {
+          id: 'photos',
+          question: 'Should we take photos during the vows?',
+          answer:
+            'We would love phones tucked away during the ceremony itself, then very happily back out once the formal moment ends.',
+        },
       ],
     },
     {
@@ -158,10 +193,27 @@ export const civilCeremonyPage = {
       navLabel: 'Contact',
       title: 'Contact',
       description:
-        'Both of us will appear here as equal primary contacts with direct actions once the dedicated contact slice lands.',
-      bullets: [
-        'Phone, message, and WhatsApp actions are planned next.',
-        'The section closes the page with a warm host-guide tone.',
+        'If anything feels unclear on the day, reach out to either of us — whichever is easiest in the moment.',
+      bullets: [],
+      contacts: [
+        {
+          id: 'pati',
+          name: 'Pati',
+          role: 'Guest questions, timing, and calm reassurance',
+          phoneDisplay: '+385 91 234 5678',
+          phoneHref: '+385912345678',
+          portraitLabel: 'Portrait of Pati',
+          note: 'Best for gentle logistics nudges, arrival questions, and anything that needs a warm quick answer.',
+        },
+        {
+          id: 'luka',
+          name: 'Luka',
+          role: 'Routes, parking, and practical last-minute help',
+          phoneDisplay: '+385 98 765 4321',
+          phoneHref: '+385987654321',
+          portraitLabel: 'Portrait of Luka',
+          note: 'Best for directions, moving between places, or if you need a practical fix while already on the way.',
+        },
       ],
     },
   ] satisfies CeremonySection[],
