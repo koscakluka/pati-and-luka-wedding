@@ -7,6 +7,14 @@ import { HomePage } from '../components/home-page'
 
 let lastIntersectionCallback: IntersectionObserverCallback | undefined
 
+function setViewportWidth(width: number) {
+  Object.defineProperty(window, 'innerWidth', {
+    configurable: true,
+    value: width,
+    writable: true,
+  })
+}
+
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root = null
   readonly rootMargin = ''
@@ -29,6 +37,7 @@ globalThis.IntersectionObserver = MockIntersectionObserver
 
 afterEach(() => {
   cleanup()
+  setViewportWidth(1280)
 })
 
 describe('home route', () => {
@@ -121,5 +130,53 @@ describe('home route', () => {
     expect(
       within(schedule).queryByText(/Use this window to arrive/i),
     ).toBeNull()
+  })
+
+  it('presents ceremony and party places before subordinate logistics points with travel guidance', () => {
+    render(<HomePage />)
+
+    const location = screen.getByRole('region', { name: 'Places & Map' })
+    const placeHeadings = within(location).getAllByRole('heading', { level: 3 })
+
+    expect(placeHeadings[0]?.textContent).toBe('Ceremony Place')
+    expect(placeHeadings[1]?.textContent).toBe('Party Place')
+    expect(within(location).getAllByText('Logistics Points')).toHaveLength(2)
+    expect(within(location).getByText(/Guest parking near the waterfront/i)).toBeTruthy()
+    expect(within(location).getByText(/Meeting point for guests who want to walk together/i)).toBeTruthy()
+
+    const travel = screen.getByRole('region', { name: 'Travel & Parking' })
+
+    expect(within(travel).getByText(/Arrive into the old town side first/i)).toBeTruthy()
+    expect(within(travel).getByText(/More guidance for guests coming from abroad/i)).toBeTruthy()
+  })
+
+  it('shows the shared map by default on desktop', () => {
+    setViewportWidth(1280)
+
+    render(<HomePage />)
+
+    const location = screen.getByRole('region', { name: 'Places & Map' })
+
+    expect(within(location).getByRole('region', { name: 'Shared map' })).toBeTruthy()
+    expect(within(location).getByText(/Focused on Ceremony Place/i)).toBeTruthy()
+  })
+
+  it('keeps the shared map collapsed on mobile until a place interaction expands and focuses it', () => {
+    setViewportWidth(390)
+
+    render(<HomePage />)
+
+    const location = screen.getByRole('region', { name: 'Places & Map' })
+
+    expect(within(location).queryByRole('region', { name: 'Shared map' })).toBeNull()
+
+    fireEvent.click(within(location).getByRole('button', { name: /View Ceremony Place on map/i }))
+
+    expect(within(location).getByRole('region', { name: 'Shared map' })).toBeTruthy()
+    expect(within(location).getByText(/Focused on Ceremony Place/i)).toBeTruthy()
+
+    fireEvent.click(within(location).getByRole('button', { name: /View Party Place on map/i }))
+
+    expect(within(location).getByText(/Focused on Party Place/i)).toBeTruthy()
   })
 })

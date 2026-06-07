@@ -5,6 +5,10 @@ export type CeremonySection = {
   description: string
   bullets: string[]
   moments?: readonly ScheduleMoment[]
+  places?: readonly VenuePlace[]
+  guidance?: readonly string[]
+  note?: string
+  map?: SharedMap
 }
 
 export type ScheduleMoment = {
@@ -12,6 +16,25 @@ export type ScheduleMoment = {
   title: string
   summary: string
   details: string
+}
+
+export type LogisticsPoint = {
+  title: string
+  details: string
+}
+
+export type VenuePlace = {
+  id: string
+  label: string
+  name: string
+  address: string
+  summary: string
+  logisticsPoints: readonly LogisticsPoint[]
+}
+
+export type SharedMap = {
+  embedUrl: string
+  caption: string
 }
 
 export const civilCeremonyPage = {
@@ -65,22 +88,59 @@ export const civilCeremonyPage = {
       navLabel: 'Location',
       title: 'Places & Map',
       description:
-        'The ceremony place and the party place will live here together, with one shared view of the day across both destinations.',
-      bullets: [
-        'Ceremony place comes first to match the flow of the day.',
-        'Shared map support will expand in later slices.',
+        'The ceremony place comes first, the party place follows, and the supporting logistics points stay nested under the main destinations.',
+      bullets: [],
+      places: [
+        {
+          id: 'ceremony-place',
+          label: 'Ceremony Place',
+          name: 'Sibenik City Hall',
+          address: 'Trg Republike Hrvatske 1, Sibenik',
+          summary: 'This is where the civil ceremony happens and where the day formally begins.',
+          logisticsPoints: [
+            {
+              title: 'Guest parking near the waterfront',
+              details: 'A short walk uphill keeps arrival simple without driving into the tightest old-town lanes.',
+            },
+            {
+              title: 'Meeting point for guests who want to walk together',
+              details: 'Gather by the seafront fountain if you want an easy shared walk toward the ceremony entrance.',
+            },
+          ],
+        },
+        {
+          id: 'party-place',
+          label: 'Party Place',
+          name: 'Garden Terrace at Pelegrini',
+          address: 'Jurja Dalmatinca 1, Sibenik',
+          summary: 'After the vows, everyone drifts here for a toast, lingering conversation, and an easy celebration.',
+          logisticsPoints: [
+            {
+              title: 'Closest drop-off point',
+              details: 'Drivers can use the cathedral-side approach, then continue out once guests are set down.',
+            },
+          ],
+        },
       ],
+      map: {
+        embedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=15.884%2C43.731%2C15.896%2C43.739&layer=mapnik',
+        caption: 'One shared map keeps both main venues and supporting logistics points in a single local view.',
+      },
     },
     {
       id: 'travel',
       navLabel: 'Travel',
       title: 'Travel & Parking',
       description:
-        'This first draft already reserves space for practical local arrival guidance, parking notes, and simple movement between venues.',
-      bullets: [
-        'Keep local instructions concise and guest-friendly.',
-        'Leave deeper international travel guidance for a later slice.',
+        'Practical local guidance stays short: how to arrive, where to leave the car, and how to move between the relevant places without stress.',
+      bullets: [],
+      guidance: [
+        'Arrive into the old town side first, then switch to walking for the final stretch whenever possible.',
+        'Use the waterfront parking area for the easiest first stop, especially if you want a simple walk to the Ceremony Place.',
+        'Between the main venues, the transition is short enough to feel easy, so flat shoes and a little extra time help more than re-parking.',
       ],
+      note:
+        'More guidance for guests coming from abroad will follow in a later update, but we already want you to know that help is planned.',
     },
     {
       id: 'faq',

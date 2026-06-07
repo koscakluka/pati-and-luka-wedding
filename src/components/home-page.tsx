@@ -2,11 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 
 import { civilCeremonyPage } from '../content/civil-ceremony'
 
+const MOBILE_BREAKPOINT = 768
+
+function getIsMobileViewport() {
+  if (typeof window === 'undefined') {
+    return false
+  }
+
+  return window.innerWidth < MOBILE_BREAKPOINT
+}
+
 export function HomePage() {
   const { hero, sections } = civilCeremonyPage
   const heroRef = useRef<HTMLElement | null>(null)
   const [isPastHero, setIsPastHero] = useState(false)
   const [openScheduleMomentId, setOpenScheduleMomentId] = useState<string | null>(null)
+  const [isMobileMapViewport, setIsMobileMapViewport] = useState(getIsMobileViewport)
+  const locationSection = sections.find((section) => section.id === 'location')
+  const initialFocusedPlaceId = locationSection?.places?.[0]?.id ?? null
+  const [focusedPlaceId, setFocusedPlaceId] = useState<string | null>(initialFocusedPlaceId)
+  const [isMapExpandedOnMobile, setIsMapExpandedOnMobile] = useState(!getIsMobileViewport())
 
   useEffect(() => {
     const node = heroRef.current
@@ -30,6 +45,34 @@ export function HomePage() {
       observer.disconnect()
     }
   }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return
+    }
+
+    const updateViewport = () => {
+      const nextIsMobile = getIsMobileViewport()
+
+      setIsMobileMapViewport(nextIsMobile)
+      setIsMapExpandedOnMobile((current) => (nextIsMobile ? current : true))
+    }
+
+    updateViewport()
+    window.addEventListener('resize', updateViewport)
+
+    return () => {
+      window.removeEventListener('resize', updateViewport)
+    }
+  }, [])
+
+  const focusedPlace = locationSection?.places?.find((place) => place.id === focusedPlaceId)
+  const shouldShowSharedMap = !isMobileMapViewport || isMapExpandedOnMobile
+
+  const focusPlaceOnMap = (placeId: string) => {
+    setFocusedPlaceId(placeId)
+    setIsMapExpandedOnMobile(true)
+  }
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
@@ -180,6 +223,106 @@ export function HomePage() {
                       </article>
                     )
                   })}
+                </div>
+              ) : section.id === 'location' && section.places && section.map ? (
+                <div className="space-y-4">
+                  <div className="grid gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+                    <div className="space-y-3">
+                      {section.places.map((place) => {
+                        const isFocused = focusedPlaceId === place.id
+
+                        return (
+                          <article
+                            className="rounded-[1.5rem] border border-[#dbc8c0] bg-[rgba(255,255,255,0.72)] p-4"
+                            key={place.id}
+                          >
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                              <div className="space-y-2">
+                                <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8f6a67]">
+                                  {place.label}
+                                </h3>
+                                <p className="font-[Fraunces] text-2xl text-[#38211f]">{place.name}</p>
+                                <p className="text-sm font-medium text-[#6e5853]">{place.address}</p>
+                                <p className="text-sm leading-6 text-[#5f4c48]">{place.summary}</p>
+                              </div>
+                              <button
+                                className="inline-flex shrink-0 items-center rounded-full border border-[#b87076] px-4 py-2 text-sm font-semibold text-[#7b3f45] transition hover:bg-[rgba(123,63,69,0.08)]"
+                                onClick={() => {
+                                  focusPlaceOnMap(place.id)
+                                }}
+                                type="button"
+                              >
+                                {`View ${place.label} on map`}
+                              </button>
+                            </div>
+
+                            <div className="mt-4 rounded-[1.25rem] border border-[#eadbd3] bg-[rgba(255,249,245,0.88)] p-4">
+                              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8f6a67]">
+                                Logistics Points
+                              </p>
+                              <ul className="mt-3 space-y-3 pl-5 text-sm leading-6 text-[#5f4c48] marker:text-[#b87076]">
+                                {place.logisticsPoints.map((point) => (
+                                  <li key={point.title}>
+                                    <span className="font-semibold text-[#38211f]">{point.title}</span>
+                                    {`: ${point.details}`}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {isFocused ? (
+                              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#7b3f45]">
+                                Current map focus
+                              </p>
+                            ) : null}
+                          </article>
+                        )
+                      })}
+                    </div>
+
+                    {shouldShowSharedMap ? (
+                      <section
+                        aria-label="Shared map"
+                        className="rounded-[1.5rem] border border-[#dbc8c0] bg-[rgba(255,255,255,0.76)] p-4"
+                      >
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8f6a67]">
+                          Shared map
+                        </p>
+                        <p className="mt-2 font-[Fraunces] text-2xl text-[#38211f]">
+                          {`Focused on ${focusedPlace?.label ?? 'Ceremony Place'}`}
+                        </p>
+                        <p className="mt-2 text-sm leading-6 text-[#5f4c48]">{section.map.caption}</p>
+                        <div className="mt-4 overflow-hidden rounded-[1.25rem] border border-[#eadbd3] bg-[#f7efe9]">
+                          <iframe
+                            className="h-72 w-full border-0"
+                            loading="lazy"
+                            src={section.map.embedUrl}
+                            title="Shared map embed"
+                          />
+                        </div>
+                        <p className="mt-3 text-sm leading-6 text-[#6e5853]">
+                          Main venues stay primary in the list above, while parking and meeting points remain supporting logistics points.
+                        </p>
+                      </section>
+                    ) : (
+                      <div className="rounded-[1.5rem] border border-dashed border-[#d6beb5] bg-[rgba(255,249,245,0.65)] p-4 text-sm leading-6 text-[#6e5853]">
+                        Tap a place to expand the shared map on mobile.
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : section.id === 'travel' && section.guidance ? (
+                <div className="space-y-4">
+                  <ul className="space-y-3 pl-5 text-sm leading-6 text-[#5f4c48] marker:text-[#b87076]">
+                    {section.guidance.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  {section.note ? (
+                    <p className="rounded-[1.25rem] border border-[#dbc8c0] bg-[rgba(255,249,245,0.88)] px-4 py-3 text-sm leading-6 text-[#6e5853]">
+                      {section.note}
+                    </p>
+                  ) : null}
                 </div>
               ) : (
                 <ul className="space-y-2 pl-5 text-sm leading-6 text-[#6e5853] marker:text-[#b87076]">
