@@ -9,12 +9,13 @@ export type CeremonySection = {
 export const civilCeremonyPage = {
   hero: {
     eyebrow: 'Civil Ceremony',
+    monogram: 'P&L',
     title: 'Pati & Luka',
     date: 'Thursday, 13 August 2026',
     place: 'Sibenik, Croatia',
-    welcome:
-      'We are building this first guide as one calm place for the shape of the day, the important addresses, and who to call if plans get fuzzy.',
+    welcome: 'We cannot wait to welcome you and share one warm, easy guide for the day.',
     jumpLabel: 'Jump to guest flow',
+    scrollLabel: 'Scroll for the day at a glance',
   },
   sections: [
     {
