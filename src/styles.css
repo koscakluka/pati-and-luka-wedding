@@ -1,0 +1,422 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --burgundy: #7d0d2b;
+  --burgundy-deep: #65081f;
+  --antique-gold: #a88447;
+  --paper: #fffaf0;
+  --paper-shadow: #eadfcf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+html {
+  background: var(--burgundy-deep);
+}
+
+body {
+  margin: 0;
+  color: var(--burgundy);
+  background: var(--burgundy-deep);
+  font-family: 'Montserrat', ui-sans-serif, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.invitation-page {
+  min-height: 100svh;
+  padding: 3px;
+  background: var(--burgundy-deep);
+}
+
+.invitation-card {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.86fr) minmax(31rem, 1.14fr);
+  min-height: calc(100svh - 6px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(125, 13, 43, 0.74);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(
+      circle at 14% 19%,
+      rgba(168, 132, 71, 0.07),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 80% 72%,
+      rgba(125, 13, 43, 0.035),
+      transparent 28%
+    ),
+    repeating-linear-gradient(
+      4deg,
+      rgba(126, 90, 42, 0.022) 0 1px,
+      transparent 1px 6px
+    ),
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 255, 255, 0.46) 0 1px,
+      transparent 1px 9px
+    );
+  box-shadow: inset 0 0 80px rgba(139, 100, 52, 0.07);
+}
+
+.invitation-card::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  inset: 7px;
+  border: 1px solid rgba(125, 13, 43, 0.22);
+  pointer-events: none;
+}
+
+.language-switcher {
+  position: absolute;
+  z-index: 5;
+  top: clamp(1.2rem, 2.5vw, 2.2rem);
+  right: clamp(1.2rem, 2.5vw, 2.2rem);
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border: 1px solid rgba(125, 13, 43, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.84);
+  box-shadow: 0 5px 20px rgba(77, 29, 27, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.language-switcher a {
+  display: grid;
+  width: 2.4rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 999px;
+  color: rgba(101, 8, 31, 0.68);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.language-switcher a:hover {
+  color: var(--burgundy-deep);
+  background: rgba(125, 13, 43, 0.08);
+}
+
+.language-switcher a[aria-current='page'] {
+  color: var(--paper);
+  background: var(--burgundy);
+  box-shadow: 0 3px 10px rgba(101, 8, 31, 0.22);
+}
+
+.language-switcher a:focus-visible {
+  outline: 2px solid var(--antique-gold);
+  outline-offset: 2px;
+}
+
+.orchid-illustration {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: min(40vw, 31rem);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orchid-layer {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 50%;
+  padding: 0;
+  border: 0;
+  -webkit-mask-image: var(--orchid-image);
+  mask-image: var(--orchid-image);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.orchid-burgundy {
+  top: 0;
+  background-color: var(--burgundy);
+}
+
+.orchid-gold {
+  top: 50%;
+  background-color: var(--antique-gold);
+  transform: scaleY(-1);
+}
+
+.invitation-copy {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  align-self: center;
+  width: min(100%, 48rem);
+  padding: clamp(5.6rem, 8vh, 7rem) clamp(3rem, 6vw, 6.5rem)
+    clamp(3.5rem, 6vh, 5.5rem) 2rem;
+  text-align: center;
+}
+
+.invitation-copy::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4% -8%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 250, 240, 0.94) 25%,
+    rgba(255, 250, 240, 0.72) 61%,
+    transparent 79%
+  );
+  pointer-events: none;
+}
+
+.invitation-copy p,
+.invitation-copy h1,
+.invitation-copy address {
+  margin: 0;
+}
+
+.invitation-lead,
+.event-date,
+.event-details address,
+.reception-details,
+.invitation-closing {
+  text-transform: uppercase;
+}
+
+.invitation-lead {
+  max-width: 44rem;
+  margin-inline: auto !important;
+  font-size: clamp(0.7rem, 1.2vw, 0.98rem);
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: clamp(0.18em, 0.35vw, 0.34em);
+}
+
+.invitation-copy h1 {
+  max-width: 10ch;
+  margin: clamp(1.7rem, 4vh, 3.25rem) auto 0;
+  color: var(--antique-gold);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(4.2rem, 8vw, 7.5rem);
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+}
+
+.couple-names {
+  margin-top: clamp(2rem, 4.5vh, 3.6rem) !important;
+  color: var(--burgundy);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.2rem, 6.5vw, 6.1rem);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ornament {
+  display: grid;
+  grid-template-columns: minmax(2.5rem, 1fr) 4.1rem minmax(2.5rem, 1fr);
+  align-items: center;
+  width: min(100%, 38rem);
+  margin: clamp(0.9rem, 2vh, 1.45rem) auto;
+  color: var(--antique-gold);
+}
+
+.ornament span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 35%);
+}
+
+.ornament span:last-child {
+  background: linear-gradient(90deg, currentColor 65%, transparent);
+}
+
+.ornament svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.ornament path,
+.ornament circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.ornament circle {
+  fill: currentColor;
+}
+
+.event-details,
+.reception-details {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.event-date,
+.invitation-closing {
+  font-size: clamp(0.86rem, 1.45vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: clamp(0.14em, 0.3vw, 0.24em);
+}
+
+.event-details address,
+.reception-details address {
+  display: grid;
+  gap: 0.28rem;
+  font-size: clamp(0.75rem, 1.25vw, 0.98rem);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: clamp(0.08em, 0.22vw, 0.17em);
+}
+
+.event-details address strong,
+.reception-details address strong {
+  font-weight: 500;
+}
+
+.reception-details {
+  margin-top: clamp(2rem, 4vh, 3.4rem);
+}
+
+.celebration-intro {
+  max-width: 33rem;
+  margin-inline: auto !important;
+  color: var(--antique-gold);
+  font-size: clamp(0.78rem, 1.35vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: clamp(0.09em, 0.25vw, 0.19em);
+}
+
+.invitation-closing {
+  margin-top: clamp(1.4rem, 3vh, 2.4rem) !important;
+}
+
+@media (max-width: 850px) {
+  .invitation-card {
+    display: block;
+  }
+
+  .orchid-illustration {
+    left: -10rem;
+    width: 34rem;
+    opacity: 0.4;
+  }
+
+  .invitation-copy {
+    width: min(100%, 43rem);
+    min-height: calc(100svh - 6px);
+    margin-inline: auto;
+    padding: 6.5rem 2.2rem 3.5rem;
+  }
+
+  .invitation-copy::before {
+    inset: 0 -5%;
+    background: radial-gradient(
+      ellipse,
+      rgba(255, 250, 240, 0.98) 36%,
+      rgba(255, 250, 240, 0.79) 68%,
+      transparent 88%
+    );
+  }
+}
+
+@media (max-width: 560px) {
+  .invitation-page {
+    padding: 2px;
+  }
+
+  .invitation-card {
+    min-height: calc(100svh - 4px);
+  }
+
+  .invitation-card::after {
+    inset: 5px;
+  }
+
+  .language-switcher {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .language-switcher a {
+    width: 2.25rem;
+  }
+
+  .orchid-illustration {
+    left: -11.5rem;
+    width: 31rem;
+    opacity: 0.24;
+  }
+
+  .invitation-copy {
+    min-height: calc(100svh - 4px);
+    padding: 5.8rem 1.45rem 3rem;
+  }
+
+  .invitation-copy h1 {
+    margin-top: 1.75rem;
+    font-size: clamp(3.7rem, 19vw, 5.5rem);
+  }
+
+  .couple-names {
+    margin-top: 2rem !important;
+    font-size: clamp(2.75rem, 13.5vw, 4.4rem);
+  }
+
+  .ornament {
+    width: 94%;
+  }
+
+  .reception-details {
+    margin-top: 2rem;
+  }
+}
+
+@media print {
+  html,
+  body,
+  .invitation-page {
+    background: white;
+  }
+
+  .invitation-page {
+    padding: 0;
+  }
+
+  .invitation-card {
+    min-height: 100vh;
+  }
+
+  .language-switcher {
+    display: none;
+  }
+}
