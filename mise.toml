@@ -11,7 +11,7 @@ description = "Start the local development server"
 run = "pnpm dev"
 
 [tasks.build]
-description = "Build the prerendered site"
+description = "Build the Cloudflare Pages site"
 run = "pnpm build"
 
 [tasks.verify]

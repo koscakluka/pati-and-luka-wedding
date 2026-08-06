@@ -13,7 +13,12 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     !isTest && devtools(),
-    !isTest && nitro({ rollupConfig: { external: [/^@sentry\//] } }),
+    !isTest &&
+      nitro({
+        commands: { preview: 'node scripts/cloudflare-pages-preview.mjs' },
+        preset: 'cloudflare_pages',
+        rollupConfig: { external: [/^@sentry\//] },
+      }),
     tailwindcss(),
     !isTest &&
       tanstackStart({

@@ -25,14 +25,14 @@ mise run verify
 
 Cloudflare Pages deploys the `main` branch through its GitHub integration.
 
-| Setting                | Value            |
-| ---------------------- | ---------------- |
-| Production branch      | `main`           |
-| Build command          | `pnpm build`     |
-| Build output directory | `.output/public` |
-| Root directory         | `/`              |
-| `NODE_VERSION`         | `22.16.0`        |
-| `PNPM_VERSION`         | `10.10.0`        |
+| Setting                | Value        |
+| ---------------------- | ------------ |
+| Production branch      | `main`       |
+| Build command          | `pnpm build` |
+| Build output directory | `dist`       |
+| Root directory         | `/`          |
+| `NODE_VERSION`         | `22.16.0`    |
+| `PNPM_VERSION`         | `10.10.0`    |
 
 The canonical domain is `https://patiandluka.com`. English is served at `/`,
 with Croatian at `/hr` and Romanian at `/ro`. `/en` redirects permanently to
