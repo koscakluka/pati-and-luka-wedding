@@ -1,0 +1,19 @@
+[tools]
+node = "22.16.0"
+pnpm = "10.10.0"
+
+[tasks.bootstrap]
+description = "Install dependencies from the lockfile"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Start the local development server"
+run = "pnpm dev"
+
+[tasks.build]
+description = "Build the prerendered site"
+run = "pnpm build"
+
+[tasks.verify]
+description = "Run all checks and build the production site"
+run = "pnpm test && pnpm typecheck && pnpm lint && pnpm check && pnpm build"
