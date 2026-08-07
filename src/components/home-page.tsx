@@ -1,5 +1,6 @@
 import { invitationCopy, languages } from '../content/invitation'
 import type { Language } from '../content/invitation'
+import { giftRegistryPaths } from '../content/gifts'
 import type { CSSProperties } from 'react'
 
 const languageAbbreviations: Record<Language, string> = {
@@ -105,6 +106,13 @@ export function HomePage({ language }: { language: Language }) {
           <p className="mt-[clamp(1.4rem,3vh,2.4rem)] text-[clamp(0.86rem,1.45vw,1.15rem)] leading-[1.55] font-semibold tracking-[clamp(0.14em,0.3vw,0.24em)] uppercase">
             {copy.closing}
           </p>
+
+          <a
+            className="mt-[clamp(1.5rem,3vh,2.25rem)] inline-flex min-h-11 items-center justify-center px-2 py-2.5 text-[clamp(0.68rem,1vw,0.8rem)] leading-normal font-semibold tracking-[0.14em] text-burgundy uppercase no-underline decoration-antique-gold decoration-1 underline-offset-5 transition-colors duration-160 hover:text-burgundy-deep hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-antique-gold print:hidden"
+            href={giftRegistryPaths[language]}
+          >
+            {copy.giftListLink}
+          </a>
         </div>
       </article>
     </main>

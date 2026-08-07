@@ -86,6 +86,21 @@ describe('multilingual invitation', () => {
     expect(romanian.getAttribute('aria-current')).toBeNull()
   })
 
+  it.each([
+    ['en', 'View our gift list', '/gifts'],
+    ['hr', 'Pogledajte naš popis poklona', '/hr/pokloni'],
+    ['ro', 'Vedeți lista noastră de cadouri', '/ro/cadouri'],
+  ] satisfies [Language, string, string][])(
+    'links the %s invitation to its localized gift list',
+    (language, label, href) => {
+      render(<HomePage language={language} />)
+
+      expect(
+        screen.getByRole('link', { name: label }).getAttribute('href'),
+      ).toBe(href)
+    },
+  )
+
   it('renders the two-color orchid illustration from one asset', () => {
     const { container } = render(<HomePage language="en" />)
     const artwork = container.querySelector('.orchid-illustration')

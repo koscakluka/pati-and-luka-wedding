@@ -35,6 +35,7 @@ type InvitationCopy = {
   receptionAddress: string
   receptionTown: string
   closing: string
+  giftListLink: string
 }
 
 export const invitationCopy: Record<Language, InvitationCopy> = {
@@ -59,6 +60,7 @@ export const invitationCopy: Record<Language, InvitationCopy> = {
     receptionAddress: 'Strada Gării no. 366',
     receptionTown: 'Apoldu de Sus',
     closing: 'We cannot wait to celebrate with you!',
+    giftListLink: 'View our gift list',
   },
   hr: {
     htmlLang: 'hr',
@@ -81,6 +83,7 @@ export const invitationCopy: Record<Language, InvitationCopy> = {
     receptionAddress: 'Strada Gării br. 366',
     receptionTown: 'Apoldu de Sus',
     closing: 'Radujemo se vašem dolasku!',
+    giftListLink: 'Pogledajte naš popis poklona',
   },
   ro: {
     htmlLang: 'ro',
@@ -102,5 +105,6 @@ export const invitationCopy: Record<Language, InvitationCopy> = {
     receptionAddress: 'Strada Gării nr. 366',
     receptionTown: 'Apoldu de Sus',
     closing: 'Vă așteptăm cu drag!',
+    giftListLink: 'Vedeți lista noastră de cadouri',
   },
 }
