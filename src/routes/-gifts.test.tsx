@@ -48,7 +48,13 @@ describe('gift registry page', () => {
   ] satisfies [Language, string][])(
     'renders the localized empty %s registry',
     (language, path) => {
-      render(<GiftRegistryPage initialStatuses={{}} language={language} />)
+      render(
+        <GiftRegistryPage
+          initialStatuses={{}}
+          language={language}
+          registryGifts={[]}
+        />,
+      )
 
       expect(
         screen.getByRole('heading', {
@@ -87,12 +93,12 @@ describe('gift registry page', () => {
     expect(screen.getByRole('heading', { name: 'Coffee maker' })).toBeTruthy()
     expect(screen.getByText('For slow Sunday mornings.')).toBeTruthy()
     expect(
-      screen.getByRole('link', { name: /View gift/ }).getAttribute('href'),
+      screen.getByRole('link', { name: /View product/ }).getAttribute('href'),
     ).toBe(testGift.url)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Mark as bought' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reserve' }))
 
-    expect(screen.getByText('Already bought')).toBeTruthy()
+    expect(screen.getByText('Reserved')).toBeTruthy()
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith('/api/gifts/coffee-maker', {
         method: 'PUT',
@@ -100,7 +106,7 @@ describe('gift registry page', () => {
         body: JSON.stringify({ bought: true }),
       })
       expect(
-        screen.getByRole('button', { name: 'Make available' }),
+        screen.getByRole('button', { name: 'Cancel reservation' }),
       ).toBeTruthy()
     })
   })
@@ -119,7 +125,7 @@ describe('gift registry page', () => {
       />,
     )
 
-    fireEvent.click(screen.getByRole('button', { name: 'Mark as bought' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reserve' }))
 
     await waitFor(() => {
       expect(screen.getByText('Available')).toBeTruthy()

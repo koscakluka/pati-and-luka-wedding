@@ -4,6 +4,7 @@ import { giftRegistryCopy, giftRegistryPaths, gifts } from '../content/gifts'
 import type { Gift } from '../content/gifts'
 import type { Language } from '../content/invitation'
 import type { GiftStatuses } from '../lib/gift-registry-store'
+import { ExternalLinkIcon } from 'lucide-react'
 
 const languageAbbreviations: Record<Language, string> = {
   en: 'EN',
@@ -141,12 +142,16 @@ export function GiftRegistryPage({
                   >
                     {bought ? copy.bought : copy.available}
                   </p>
-                  <h2 className="font-display text-[clamp(2rem,4vw,2.7rem)] leading-none font-medium text-burgundy">
-                    {giftCopy.name}
-                  </h2>
-                  <p className="mt-4 mb-8 font-display text-[1.18rem] leading-normal text-[rgba(101,8,31,0.7)]">
-                    {giftCopy.details}
-                  </p>
+                  <div className="flex flex-col gap-2 mb-8">
+                    <h2 className="font-display text-[clamp(2rem,4vw,2.7rem)] leading-none font-medium text-burgundy">
+                      {giftCopy.name}
+                    </h2>
+                    {giftCopy.details && (
+                      <p className="mt-4 mb-8 font-display text-[1.18rem] leading-normal text-[rgba(101,8,31,0.7)]">
+                        {giftCopy.details}
+                      </p>
+                    )}
+                  </div>
                   <div className="mt-auto grid gap-[0.7rem]">
                     {!bought && (
                       <a
@@ -156,7 +161,7 @@ export function GiftRegistryPage({
                         target="_blank"
                       >
                         {copy.viewGift}
-                        <span aria-hidden="true"> &#8599;</span>
+                        <ExternalLinkIcon className="inline-block w-4 h-4 ml-0.5 text-white" />
                       </a>
                     )}
                     <button
