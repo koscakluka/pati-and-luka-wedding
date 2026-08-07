@@ -320,6 +320,285 @@ body {
   margin-top: clamp(1.4rem, 3vh, 2.4rem) !important;
 }
 
+.registry-page {
+  min-height: 100svh;
+  padding: 3px;
+  background: var(--burgundy-deep);
+}
+
+.registry-card {
+  position: relative;
+  min-height: calc(100svh - 6px);
+  padding: clamp(5.5rem, 9vw, 8rem) clamp(1.5rem, 6vw, 6rem)
+    clamp(3rem, 7vw, 6rem);
+  overflow: hidden;
+  border: 1px solid rgba(125, 13, 43, 0.74);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(
+      circle at 4% 8%,
+      rgba(168, 132, 71, 0.11),
+      transparent 24rem
+    ),
+    radial-gradient(
+      circle at 96% 92%,
+      rgba(125, 13, 43, 0.07),
+      transparent 28rem
+    ),
+    repeating-linear-gradient(
+      4deg,
+      rgba(126, 90, 42, 0.022) 0 1px,
+      transparent 1px 6px
+    );
+  box-shadow: inset 0 0 80px rgba(139, 100, 52, 0.07);
+}
+
+.registry-card::before,
+.registry-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.registry-card::before {
+  z-index: 0;
+  top: -8rem;
+  left: -7rem;
+  width: 23rem;
+  height: 23rem;
+  border: 1px solid rgba(168, 132, 71, 0.22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2rem rgba(168, 132, 71, 0.025),
+    0 0 0 4rem rgba(125, 13, 43, 0.02);
+}
+
+.registry-card::after {
+  z-index: 4;
+  inset: 7px;
+  border: 1px solid rgba(125, 13, 43, 0.22);
+}
+
+.registry-header,
+.registry-ornament,
+.gift-list,
+.registry-empty,
+.registry-error {
+  position: relative;
+  z-index: 2;
+}
+
+.registry-header {
+  width: min(100%, 54rem);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.registry-back {
+  position: absolute;
+  top: calc(clamp(5.5rem, 9vw, 8rem) * -1 + 1.5rem);
+  left: 0;
+  color: rgba(101, 8, 31, 0.72);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.registry-back:hover {
+  color: var(--burgundy-deep);
+}
+
+.registry-header .language-switcher {
+  position: absolute;
+  top: calc(clamp(5.5rem, 9vw, 8rem) * -1 + 0.9rem);
+  right: 0;
+}
+
+.registry-kicker {
+  margin: 0;
+  color: var(--antique-gold);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1;
+}
+
+.registry-header h1 {
+  margin: 0.8rem 0 0;
+  color: var(--burgundy);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.7rem, 8vw, 6.6rem);
+  font-weight: 400;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+.registry-introduction {
+  width: min(100%, 46rem);
+  margin: 1.5rem auto 0;
+  color: rgba(101, 8, 31, 0.78);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.registry-ornament {
+  display: grid;
+  grid-template-columns: minmax(2rem, 1fr) auto minmax(2rem, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+  width: min(100%, 24rem);
+  margin: clamp(2rem, 5vw, 3.5rem) auto;
+  color: var(--antique-gold);
+}
+
+.registry-ornament span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.registry-ornament span:last-child {
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+
+.registry-ornament i {
+  font-size: 0.55rem;
+  font-style: normal;
+}
+
+.registry-empty {
+  width: min(100%, 35rem);
+  margin: clamp(3rem, 9vw, 7rem) auto;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-block: 1px solid rgba(168, 132, 71, 0.36);
+  color: rgba(101, 8, 31, 0.72);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.gift-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.gift-card {
+  display: flex;
+  min-height: 19rem;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border: 1px solid rgba(125, 13, 43, 0.22);
+  background: rgba(255, 253, 247, 0.7);
+  box-shadow: 0 14px 40px rgba(101, 8, 31, 0.06);
+}
+
+.gift-card-bought {
+  border-color: rgba(168, 132, 71, 0.35);
+  background: rgba(235, 226, 207, 0.38);
+}
+
+.gift-status {
+  margin: 0 0 1.4rem;
+  color: var(--antique-gold);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.gift-card-bought .gift-status {
+  color: rgba(101, 8, 31, 0.58);
+}
+
+.gift-card h2 {
+  margin: 0;
+  color: var(--burgundy);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.gift-details {
+  margin: 1rem 0 2rem;
+  color: rgba(101, 8, 31, 0.7);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.18rem;
+  line-height: 1.5;
+}
+
+.gift-actions {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: auto;
+}
+
+.gift-actions a,
+.gift-actions button {
+  min-height: 2.9rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--burgundy);
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.gift-actions a {
+  color: var(--paper);
+  background: var(--burgundy);
+}
+
+.gift-actions button {
+  color: var(--burgundy);
+  background: transparent;
+  cursor: pointer;
+}
+
+.gift-actions a:hover,
+.gift-actions button:hover:not(:disabled) {
+  color: var(--paper);
+  background: var(--burgundy-deep);
+}
+
+.gift-actions button:disabled {
+  cursor: wait;
+  opacity: 0.52;
+}
+
+.gift-actions a:focus-visible,
+.gift-actions button:focus-visible,
+.registry-back:focus-visible {
+  outline: 2px solid var(--antique-gold);
+  outline-offset: 3px;
+}
+
+.registry-error {
+  min-height: 1.5rem;
+  margin: 1.5rem auto 0;
+  color: var(--burgundy-deep);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+}
+
 @media (max-width: 850px) {
   .invitation-card {
     display: block;
@@ -399,6 +678,44 @@ body {
   .reception-details {
     margin-top: 2rem;
   }
+
+  .registry-page {
+    padding: 2px;
+  }
+
+  .registry-card {
+    min-height: calc(100svh - 4px);
+    padding: 7.5rem 1.25rem 3rem;
+  }
+
+  .registry-card::after {
+    inset: 5px;
+  }
+
+  .registry-back {
+    top: -5.6rem;
+    left: 0.15rem;
+    max-width: 8rem;
+    line-height: 1.5;
+  }
+
+  .registry-header .language-switcher {
+    top: -6.5rem;
+    right: 0;
+  }
+
+  .registry-header h1 {
+    font-size: clamp(3.4rem, 18vw, 5rem);
+  }
+
+  .registry-introduction {
+    font-size: 1.16rem;
+  }
+
+  .registry-empty {
+    margin-block: 3rem;
+    padding-inline: 0.75rem;
+  }
 }
 
 @media print {
@@ -418,5 +735,13 @@ body {
 
   .language-switcher {
     display: none;
+  }
+
+  .registry-page {
+    padding: 0;
+  }
+
+  .registry-card {
+    min-height: 100vh;
   }
 }

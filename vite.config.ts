@@ -8,21 +8,33 @@ import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 
 const isTest = process.env.VITEST === 'true'
+const localWranglerConfig = process.env.LOCAL_WRANGLER_CONFIG
 
 const config = defineConfig({
+  build: { rolldownOptions: { external: [/^cloudflare:/] } },
   resolve: { tsconfigPaths: true },
   plugins: [
     !isTest && devtools(),
     !isTest &&
       nitro({
         commands: { preview: 'node scripts/cloudflare-pages-preview.mjs' },
+        cloudflare: {
+          deployConfig: false,
+          ...(localWranglerConfig
+            ? { dev: { configPath: localWranglerConfig } }
+            : {}),
+        },
         preset: 'cloudflare_pages',
-        rollupConfig: { external: [/^@sentry\//] },
+        rollupConfig: { external: [/^@sentry\//, /^cloudflare:/] },
       }),
     tailwindcss(),
     !isTest &&
       tanstackStart({
-        prerender: { enabled: true },
+        prerender: {
+          enabled: true,
+          autoStaticPathsDiscovery: false,
+          crawlLinks: false,
+        },
         pages: ['/', '/hr', '/ro'].map((path) => ({
           path,
           prerender: { enabled: true },

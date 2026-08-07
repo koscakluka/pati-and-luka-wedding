@@ -7,8 +7,27 @@ description = "Install dependencies from the lockfile"
 run = "pnpm install --frozen-lockfile"
 
 [tasks.dev]
-description = "Start the local development server"
+description = "Start the local development server with persistent KV"
+env.LOCAL_WRANGLER_CONFIG = "wrangler.local.jsonc"
 run = "pnpm dev"
+
+[tasks."cf:types"]
+description = "Generate Cloudflare binding types from local configuration"
+run = "pnpm exec wrangler types worker-configuration.d.ts --config wrangler.local.jsonc"
+
+[tasks."registry:kv:list"]
+description = "List local gift registry KV keys"
+run = "pnpm exec wrangler kv key list --binding GIFT_REGISTRY --local --config wrangler.local.jsonc"
+
+[tasks."registry:kv:get"]
+description = "Read one local gift status"
+usage = 'arg "<gift_id>" help="Gift ID defined in src/content/gifts.ts"'
+run = 'pnpm exec wrangler kv key get "gift:$usage_gift_id:bought" --text --binding GIFT_REGISTRY --local --config wrangler.local.jsonc'
+
+[tasks."registry:kv:reset"]
+description = "Reset one local gift to available"
+usage = 'arg "<gift_id>" help="Gift ID defined in src/content/gifts.ts"'
+run = 'pnpm exec wrangler kv key delete "gift:$usage_gift_id:bought" --binding GIFT_REGISTRY --local --config wrangler.local.jsonc'
 
 [tasks.build]
 description = "Build the Cloudflare Pages site"
@@ -16,4 +35,4 @@ run = "pnpm build"
 
 [tasks.verify]
 description = "Run all checks and build the production site"
-run = "pnpm test && pnpm typecheck && pnpm lint && pnpm check && pnpm build"
+run = "pnpm exec wrangler types worker-configuration.d.ts --config wrangler.local.jsonc --check && pnpm test && pnpm typecheck && pnpm lint && pnpm check && pnpm build"

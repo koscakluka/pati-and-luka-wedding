@@ -8,10 +8,27 @@ if (hostIndex !== -1) {
   args[hostIndex] = '--ip'
 }
 
-const wrangler = spawn('pnpm', ['exec', 'wrangler', 'pages', 'dev', ...args], {
-  stdio: 'inherit',
-  shell: process.platform === 'win32',
-})
+const wrangler = spawn(
+  'pnpm',
+  [
+    'exec',
+    'wrangler',
+    'pages',
+    'dev',
+    'dist',
+    '--kv',
+    'GIFT_REGISTRY',
+    '--compatibility-date',
+    '2026-08-06',
+    '--compatibility-flag',
+    'nodejs_compat',
+    ...args,
+  ],
+  {
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+  },
+)
 
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
   process.on(signal, () => wrangler.kill(signal))

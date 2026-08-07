@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char123LanguageChar125RouteImport } from './routes/{-$language}'
+import { Route as GiftsRouteImport } from './routes/gifts'
+import { Route as RoCadouriRouteImport } from './routes/ro.cadouri'
+import { Route as HrPokloniRouteImport } from './routes/hr.pokloni'
+import { Route as EnGiftsRouteImport } from './routes/en.gifts'
+import { Route as ApiGiftsGiftIdRouteImport } from './routes/api.gifts.$giftId'
 
 const Char123LanguageChar125Route = Char123LanguageChar125RouteImport.update({
   id: '/{-$language}',
   path: '/{-$language}',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GiftsRoute = GiftsRouteImport.update({
+  id: '/gifts',
+  path: '/gifts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoCadouriRoute = RoCadouriRouteImport.update({
+  id: '/ro/cadouri',
+  path: '/ro/cadouri',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrPokloniRoute = HrPokloniRouteImport.update({
+  id: '/hr/pokloni',
+  path: '/hr/pokloni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnGiftsRoute = EnGiftsRouteImport.update({
+  id: '/en/gifts',
+  path: '/en/gifts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGiftsGiftIdRoute = ApiGiftsGiftIdRouteImport.update({
+  id: '/api/gifts/$giftId',
+  path: '/api/gifts/$giftId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
+  '/gifts': typeof GiftsRoute
   '/{-$language}': typeof Char123LanguageChar125Route
+  '/en/gifts': typeof EnGiftsRoute
+  '/hr/pokloni': typeof HrPokloniRoute
+  '/ro/cadouri': typeof RoCadouriRoute
+  '/api/gifts/$giftId': typeof ApiGiftsGiftIdRoute
 }
 export interface FileRoutesByTo {
+  '/gifts': typeof GiftsRoute
   '/{-$language}': typeof Char123LanguageChar125Route
+  '/en/gifts': typeof EnGiftsRoute
+  '/hr/pokloni': typeof HrPokloniRoute
+  '/ro/cadouri': typeof RoCadouriRoute
+  '/api/gifts/$giftId': typeof ApiGiftsGiftIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/gifts': typeof GiftsRoute
   '/{-$language}': typeof Char123LanguageChar125Route
+  '/en/gifts': typeof EnGiftsRoute
+  '/hr/pokloni': typeof HrPokloniRoute
+  '/ro/cadouri': typeof RoCadouriRoute
+  '/api/gifts/$giftId': typeof ApiGiftsGiftIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/{-$language}'
+  fullPaths:
+    | '/gifts'
+    | '/{-$language}'
+    | '/en/gifts'
+    | '/hr/pokloni'
+    | '/ro/cadouri'
+    | '/api/gifts/$giftId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/{-$language}'
-  id: '__root__' | '/{-$language}'
+  to:
+    | '/gifts'
+    | '/{-$language}'
+    | '/en/gifts'
+    | '/hr/pokloni'
+    | '/ro/cadouri'
+    | '/api/gifts/$giftId'
+  id:
+    | '__root__'
+    | '/gifts'
+    | '/{-$language}'
+    | '/en/gifts'
+    | '/hr/pokloni'
+    | '/ro/cadouri'
+    | '/api/gifts/$giftId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  GiftsRoute: typeof GiftsRoute
   Char123LanguageChar125Route: typeof Char123LanguageChar125Route
+  EnGiftsRoute: typeof EnGiftsRoute
+  HrPokloniRoute: typeof HrPokloniRoute
+  RoCadouriRoute: typeof RoCadouriRoute
+  ApiGiftsGiftIdRoute: typeof ApiGiftsGiftIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LanguageChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gifts': {
+      id: '/gifts'
+      path: '/gifts'
+      fullPath: '/gifts'
+      preLoaderRoute: typeof GiftsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/cadouri': {
+      id: '/ro/cadouri'
+      path: '/ro/cadouri'
+      fullPath: '/ro/cadouri'
+      preLoaderRoute: typeof RoCadouriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/pokloni': {
+      id: '/hr/pokloni'
+      path: '/hr/pokloni'
+      fullPath: '/hr/pokloni'
+      preLoaderRoute: typeof HrPokloniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/gifts': {
+      id: '/en/gifts'
+      path: '/en/gifts'
+      fullPath: '/en/gifts'
+      preLoaderRoute: typeof EnGiftsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/gifts/$giftId': {
+      id: '/api/gifts/$giftId'
+      path: '/api/gifts/$giftId'
+      fullPath: '/api/gifts/$giftId'
+      preLoaderRoute: typeof ApiGiftsGiftIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  GiftsRoute: GiftsRoute,
   Char123LanguageChar125Route: Char123LanguageChar125Route,
+  EnGiftsRoute: EnGiftsRoute,
+  HrPokloniRoute: HrPokloniRoute,
+  RoCadouriRoute: RoCadouriRoute,
+  ApiGiftsGiftIdRoute: ApiGiftsGiftIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

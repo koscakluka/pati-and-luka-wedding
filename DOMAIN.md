@@ -39,3 +39,15 @@ Practical information that helps ceremony attendees arrive and move between rele
 ### Contact Person
 
 One of the two primary people guests can contact directly for questions related to the civil ceremony day.
+
+### Gift Registry
+
+The shared list of gifts Patricia and Luka have chosen. The list is defined in code and presented in English, Croatian, and Romanian.
+
+### Gift
+
+One registry item with a stable ID, localized name and details, and a link to an external shop.
+
+### Gift Availability
+
+The public state indicating whether a gift is available or has already been bought. Any visitor can change this state, which is stored separately for each gift in Cloudflare KV.
