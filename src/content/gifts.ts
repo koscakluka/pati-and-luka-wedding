@@ -67,6 +67,24 @@ export const gifts: readonly Gift[] = [
     },
   },
   {
+    id: 'cosori-air-fryer',
+    url: 'https://www.emag.ro/friteuza-cu-aer-cald-cosori-turbo-tower-pro-smart-2630-w-6-5-l-si-4-3-l-temperatura-30-230-c-7-programe-presetate-cosuri-cu-invelis-ceramic-negru-caf-dc123s-deur/pd/DF8P0K3BM/',
+    copy: {
+      en: {
+        name: 'COSORI Turbo Tower Pro Smart Air Fryer',
+        details: '',
+      },
+      hr: {
+        name: 'COSORI Turbo Tower Pro Smart friteza na vrući zrak',
+        details: '',
+      },
+      ro: {
+        name: 'Friteuză cu aer cald COSORI Turbo Tower Pro Smart',
+        details: '',
+      },
+    },
+  },
+  {
     id: 'sodastream-art',
     url: 'https://www.kitchenshop.eu/ro/aparat-sifon-art-black-sodastream',
     copy: {
